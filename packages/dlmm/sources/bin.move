@@ -9,8 +9,9 @@
 #[allow(unused_variable, unused_function, unused_const,unused_type_parameter, unused_field)]
 module cetusdlmm::bin;
 
-
+use cetusdlmm::growth_codec::BinGrowthView;
 use integer_mate::i32::I32;
+use move_stl::option_u64::OptionU64;
 use move_stl::skip_list::SkipList;
 
 /// ## Error Codes
@@ -61,6 +62,123 @@ public struct BinManager has store {
     pool_id: ID,
     bin_step: u16,
     bins: SkipList<BinGroupRef>,
+}
+
+public fun fetch_bins_v2(
+    manager: &BinManager,
+    start: option::Option<u32>,
+    limit: u64,
+): vector<BinInfoV2> {
+    abort 1
+}
+
+public fun rewards_growth_global_raw(bin: &Bin): vector<u128> {
+    abort 1
+}
+
+public fun growth_view(bin: &Bin): BinGrowthView {
+    abort 1
+}
+
+public fun bin_info_id(info: &BinInfo): I32 {
+    abort 1
+}
+
+public fun bin_info_amount_a(info: &BinInfo): u64 {
+    abort 1
+}
+
+public fun bin_info_amount_b(info: &BinInfo): u64 {
+    abort 1
+}
+
+public fun bin_info_price(info: &BinInfo): u128 {
+    abort 1
+}
+
+public fun bin_info_liquidity_share(info: &BinInfo): u128 {
+    abort 1
+}
+
+public fun bin_info_rewards_growth_global(info: &BinInfo): vector<u128> {
+    abort 1
+}
+
+public fun bin_info_fee_a_growth_global(info: &BinInfo): u128 {
+    abort 1
+}
+
+public fun bin_info_fee_b_growth_global(info: &BinInfo): u128 {
+    abort 1
+}
+
+public struct BinInfoV2 has copy, drop {
+    id: I32,
+    amount_a: u64,
+    amount_b: u64,
+    price: u128,
+    liquidity_share: u128,
+    growth: BinGrowthView,
+}
+
+public fun bin_info_v2(bin: &Bin): BinInfoV2 {
+    abort 1
+}
+
+public fun bin_info_v2_id(info: &BinInfoV2): I32 {
+    abort 1
+}
+
+public fun bin_info_v2_amount_a(info: &BinInfoV2): u64 {
+    abort 1
+}
+
+public fun bin_info_v2_amount_b(info: &BinInfoV2): u64 {
+    abort 1
+}
+
+public fun bin_info_v2_price(info: &BinInfoV2): u128 {
+    abort 1
+}
+
+public fun bin_info_v2_liquidity_share(info: &BinInfoV2): u128 {
+    abort 1
+}
+
+public fun bin_info_v2_growth_view(info: &BinInfoV2): BinGrowthView {
+    abort 1
+}
+
+public fun bitmap_mode(manager: &BinManager): u8 {
+    abort 1
+}
+
+public fun bitmap_mode_legacy(): u8 {
+    abort 1
+}
+
+public fun bitmap_mode_migrating(): u8 {
+    abort 1
+}
+
+public fun bitmap_mode_cancelling(): u8 {
+    abort 1
+}
+
+public fun bitmap_mode_active(): u8 {
+    abort 1
+}
+
+public fun bitmap_mode_repair_clearing(): u8 {
+    abort 1
+}
+
+public fun bitmap_mode_repair_building(): u8 {
+    abort 1
+}
+
+public fun bitmap_status(manager: &BinManager): (u8, u64, u64, OptionU64, u8, u64) {
+    abort 1
 }
 
 /// Represents a reference to a bin group.

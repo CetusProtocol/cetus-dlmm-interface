@@ -4,9 +4,9 @@
 
 [published.mainnet]
 chain-id = "35834a8a"
-published-at = "0x6b989f9b05bd11a00f1c7779443d66802c5e71631f59e87be5d2a616991f151e"
+published-at = "0xd556a2571807fd67c1ad2aacd8f599db71da558edaef992caa64de96f5ce3cb5"
 original-id = "0x5664f9d3fd82c84023870cfbda8ea84e14c8dd56ce557ad2116e0668581a682b"
-version = 10
+version = 11
 upgrade-capability = "0x883a59d1e4d83e3628042d694087de8c1d252a387d02283766b7abc1d49ab985"
 
 [published.testnet]
