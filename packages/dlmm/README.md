@@ -44,7 +44,7 @@ Add the following dependencies to your `Move.toml`:
 
 ```toml
 [dependencies]
-cetusdlmm = { git = "https://github.com/CetusProtocol/cetus-dlmm-interface.git", subdir = "packages/dlmm", rev = "mainnet-v0.10.0" }
+cetusdlmm = { git = "https://github.com/CetusProtocol/cetus-dlmm-interface.git", subdir = "packages/dlmm", rev = "mainnet-v0.11.0" }
 ```
 
 The package uses Sui's modern package system. Published addresses are resolved from `Published.toml`; no `[addresses]` section is required.

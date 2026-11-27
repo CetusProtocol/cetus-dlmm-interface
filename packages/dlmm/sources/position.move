@@ -8,6 +8,8 @@
 #[allow(unused_variable, unused_function, unused_const,unused_type_parameter, unused_field)]
 module cetusdlmm::position;
 
+use cetusdlmm::growth_codec::CheckpointView;
+
 use integer_mate::i32::{Self, I32};
 use std::string::{String};
 use sui::table::{Table};
@@ -84,6 +86,58 @@ public struct PositionManager has store {
     bin_step: u16,
     position_index: u64,
     positions: Table<ID, PositionInfo>,
+}
+
+public struct PositionGrowthV2 has copy, drop {
+    bin_id: I32,
+    liquidity_share: u128,
+    fee_a: u256,
+    fee_b: u256,
+    rewards: vector<u256>,
+    initialized_count: u64,
+    expanded: bool,
+}
+
+public struct PositionCheckpointExpanded has copy, drop {
+    position: ID,
+    bin_id: I32,
+    schema: u8,
+}
+
+public fun growth_view(stat: &BinStat): CheckpointView {
+    abort 1
+}
+
+public fun growth_v2_page(info: &PositionInfo, start: u64, limit: u64): vector<PositionGrowthV2> {
+    abort 1
+}
+
+public fun growth_v2_bin_id(v: &PositionGrowthV2): I32 {
+    abort 1
+}
+
+public fun growth_v2_liquidity_share(v: &PositionGrowthV2): u128 {
+    abort 1
+}
+
+public fun growth_v2_fee_a(v: &PositionGrowthV2): u256 {
+    abort 1
+}
+
+public fun growth_v2_fee_b(v: &PositionGrowthV2): u256 {
+    abort 1
+}
+
+public fun growth_v2_rewards(v: &PositionGrowthV2): vector<u256> {
+    abort 1
+}
+
+public fun growth_v2_initialized_count(v: &PositionGrowthV2): u64 {
+    abort 1
+}
+
+public fun growth_v2_expanded(v: &PositionGrowthV2): bool {
+    abort 1
 }
 
 /// Individual liquidity position with metadata and liquidity shares.

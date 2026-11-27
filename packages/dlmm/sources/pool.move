@@ -20,7 +20,7 @@ use cetusdlmm::bin::{Self, BinManager, Bin, BinGroupRef};
 use cetusdlmm::config::GlobalConfig;
 use cetusdlmm::parameters::VariableParameters;
 use cetusdlmm::partner::Partner;
-use cetusdlmm::position::{PositionManager, Position, ClosePositionCert, PositionInfo};
+use cetusdlmm::position::{Self, PositionManager, Position, ClosePositionCert, PositionInfo};
 use cetusdlmm::reward::RewardManager;
 use cetusdlmm::versioned::Versioned;
 use integer_mate::i32::I32;
@@ -177,6 +177,101 @@ public struct Pool<phantom CoinTypeA, phantom CoinTypeB> has key, store {
     url: String,
     permissions: Permissions,
     active_open_positions: u64,
+}
+
+public struct BinGrowthExpanded has copy, drop {
+    pool: ID,
+    bin_id: I32,
+    schema: u8,
+}
+
+public fun fetch_bins_v2<CoinTypeA, CoinTypeB>(
+    pool: &Pool<CoinTypeA, CoinTypeB>,
+    start: option::Option<u32>,
+    limit: u64,
+): vector<bin::BinInfoV2> {
+    abort 1
+}
+
+public fun position_growth_v2_page<CoinTypeA, CoinTypeB>(
+    pool: &Pool<CoinTypeA, CoinTypeB>, id: ID, start: u64, limit: u64,
+): vector<position::PositionGrowthV2> {
+    abort 1
+}
+
+public fun add_cert_fees<CoinTypeA, CoinTypeB>(
+    receipt: &AddLiquidityCert<CoinTypeA, CoinTypeB>,
+): (u64, u64) {
+    abort 1
+}
+
+public fun open_cert_fees<CoinTypeA, CoinTypeB>(
+    receipt: &OpenPositionCert<CoinTypeA, CoinTypeB>,
+): (u64, u64) {
+    abort 1
+}
+
+public struct BinGroupBitmapEvent has copy, drop {
+    pool: ID,
+    operation: vector<u8>,
+    mode: u8,
+    snapshot_size: u64,
+    indexed_size: u64,
+    cursor: move_stl::option_u64::OptionU64,
+    cleanup_level: u8,
+    cleanup_word_index: u64,
+}
+
+public fun bin_group_bitmap_status<A, B>(pool: &Pool<A, B>): (u8, u64, u64, move_stl::option_u64::OptionU64, u8, u64) {
+    abort 1
+}
+
+public fun bin_group_bitmap_begin<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_migrate_batch<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, limit: u64, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_finalize<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_cancel_begin<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_cancel_batch<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, limit: u64, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_cancel_finish<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_repair_begin<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_repair_clear_batch<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, limit: u64, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_repair_clear_finish<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_repair_build_batch<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, limit: u64, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_repair_finalize<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, ctx: &TxContext) {
+    abort 1
+}
+
+public fun bin_group_bitmap_repair_restart<A, B>(pool: &mut Pool<A, B>, config: &GlobalConfig, versioned: &Versioned, ctx: &TxContext) {
+    abort 1
 }
 
 /// Pool operation permissions and restrictions.
