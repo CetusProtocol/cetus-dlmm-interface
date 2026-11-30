@@ -110,6 +110,14 @@ public struct GlobalConfig has key, store {
     before_version: u64,
 }
 
+public fun bitmap_migration_role(): u8 {
+    abort 1
+}
+
+public fun check_bitmap_migration_role(config: &GlobalConfig, member: address) {
+    abort 1
+}
+
 /// Reward configuration for the protocol.
 ///
 /// This struct contains the configuration for reward distribution including:
